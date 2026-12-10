@@ -1,0 +1,28 @@
+{
+  "name": "cb-screener",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "smoke": "node scripts/smoke.ts",
+    "revisions": "node scripts/build-revisions.ts",
+    "push": "node --env-file-if-exists=.env scripts/push-dingtalk.ts",
+    "redeem": "node scripts/build-redeem.ts",
+    "serve": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "pdfjs-dist": "^4.10.38",
+    "typescript": "^7.0.2",
+    "vite": "^5.4.21"
+  }
+}

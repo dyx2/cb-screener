@@ -1,0 +1,11 @@
+node_modules
+dist
+.npm-cache
+.DS_Store
+*.log
+.cache
+
+# 本地密钥，勿提交
+.env
+.env.example
+.env.local

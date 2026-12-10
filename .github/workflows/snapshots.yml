@@ -1,0 +1,39 @@
+name: 条款数据快照（强赎 / 下修）
+
+on:
+  schedule:
+    # 每交易日 UTC 14:00 = 北京 22:00（覆盖晚间公告）
+    - cron: "0 14 * * 1-5"
+    # 每交易日 UTC 00:45 = 北京 08:45（覆盖夜间公告，开盘前）
+    - cron: "45 0 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: 安装依赖
+        run: npm install --no-audit --no-fund
+
+      - name: 生成强赎快照
+        run: npm run redeem
+
+      - name: 生成下修快照
+        run: npm run revisions
+
+      - name: 提交变更
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: 更新强赎/下修快照"
+          file_pattern: |
+            public/redeem.json
+            public/revisions.json

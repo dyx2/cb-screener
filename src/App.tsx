@@ -295,6 +295,26 @@ const COLS: Col[] = [
   },
 ];
 
+/** 列显示顺序：改这里即可调整布局（评级放最后，条款类紧跟溢价率） */
+const COLUMN_ORDER: SortKey[] = [
+  "code",
+  "name",
+  "price",
+  "changePct",
+  "premium",
+  "redeemFlag",
+  "recountInDays",
+  "revision",
+  "doubleLow",
+  "ytm",
+  "yearsLeft",
+  "scale",
+  "redeemDist",
+  "rating",
+];
+
+COLS.sort((a, b) => COLUMN_ORDER.indexOf(a.key) - COLUMN_ORDER.indexOf(b.key));
+
 /* ========================= 预设 ========================= */
 
 const PRESETS: { label: string; hint: string; filters: Partial<Filters>; sort: { key: SortKey; dir: Dir } }[] = [
